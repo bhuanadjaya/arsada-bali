@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif; /* judul halaman & section */
+
+    --color-hijau-50: #eef8f1;
+    --color-hijau-100: #d5eedd;
+    --color-hijau-600: #00923f; /* hijau logo */
+    --color-hijau-700: #017a35;
+    --color-hijau-800: #0b5d2f; /* hero, tombol utama */
+    --color-hijau-900: #083f21; /* footer */
+    --color-merah-50: #fdf0f0;
+    --color-merah-600: #d42a2f; /* aksen: garis, label section, badge sumber RS */
+    --color-merah-700: #b31f24;
+    --color-kertas: #fafaf7; /* latar halaman */
+    --color-tinta: #17201b; /* teks */
+}
+
+@layer base {
+    body {
+        @apply bg-kertas font-sans text-tinta antialiased;
+    }
+
+    a {
+        @apply transition-colors;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .nav-link[aria-current='page'] {
+        @apply text-hijau-700;
+        box-shadow: inset 0 -3px 0 var(--color-merah-600);
+    }
+
+    .thumb {
+        background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / 0.035) 0 10px, transparent 10px 20px);
+    }
+
+    .section-label {
+        @apply text-xs font-bold tracking-[.18em] text-merah-600 uppercase;
+    }
+
+    /* Form admin */
+    .field-label {
+        @apply block text-sm font-semibold;
+    }
+
+    .field-input {
+        @apply mt-1 h-11 w-full rounded-lg border border-black/15 bg-white px-4 focus:outline-2 focus:outline-hijau-600;
+    }
+
+    .field-textarea {
+        @apply mt-1 w-full rounded-lg border border-black/15 bg-white p-4 focus:outline-2 focus:outline-hijau-600;
+    }
+
+    .field-error {
+        @apply mt-1 text-sm font-semibold text-merah-700;
+    }
+
+    .btn-primary {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-hijau-800 px-5 text-sm font-bold text-white hover:bg-hijau-900;
+    }
+
+    .btn-secondary {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-5 text-sm font-bold hover:border-hijau-600;
+    }
+
+    .btn-danger {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-merah-600 px-5 text-sm font-bold text-white hover:bg-merah-700;
+    }
+
+    trix-editor {
+        @apply min-h-64 rounded-b-lg border-black/15 bg-white;
+    }
+
+    trix-toolbar .trix-button-group--file-tools {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
