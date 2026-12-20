@@ -114,7 +114,7 @@ Konvensi:
 **regions** — `id, name, type (province|regency|city), slug`
 (Provinsi Bali, Kota Denpasar, Kab. Badung, Bangli, Buleleng, Gianyar, Jembrana, Karangasem, Klungkung, Tabanan)
 
-**hospitals** — `id, region_id, name, slug, short_name, type (RSUD|RSU|RSJ|RS Mata|RS Pratama), director_name nullable, website_url nullable, address, phone, logo_path nullable, sort_order, is_active`
+**hospitals** — `id, region_id, name, slug, short_name nullable, type (RSUD|RSU|RSJ|RS Mata|RS Pratama), director_name nullable, website_url nullable, address nullable, phone nullable, email nullable, logo_url nullable (URL logo di situs RS), logo_path nullable (salinan lokal di disk public), notes text nullable, sort_order, is_active`
 plus pengaturan sumber berita:
 `scrape_enabled bool, excerpt_only bool default true, max_excerpt_chars int default 400, last_ingested_at nullable`
 
@@ -167,7 +167,7 @@ Payload (bisa batch, maks 50 item):
 Respons: `{"created": n, "updated": n, "skipped": n, "errors": [{"index": i, "message": "..."}]}`
 
 Aturan pemrosesan (`App\Actions\IngestHospitalArticle`):
-- Idempotent: kunci unik `source_url_hash = sha256(normalized source_url)` (hapus query tracking `utm_*`, trailing slash). Item yang sudah ada → update judul/excerpt/gambar bila berubah, **jangan** ubah status moderasi.
+- Idempotent: kunci unik `source_url_hash = sha256(normalized source_url)` (hapus query tracking `utm_*` dan trailing slash; **jangan** ubah huruf besar/kecil path). Seeder `HospitalArticleSeeder` memakai aturan yang sama. Item yang sudah ada → update judul/excerpt/gambar bila berubah, **jangan** ubah status moderasi.
 - Tolak item bila `hospital_slug` tidak dikenal, `scrape_enabled = false`, atau host `source_url` berbeda dari host `hospitals.website_url`.
 - `body_html` disanitasi (allowlist tag: p, br, strong, em, ul, ol, li, a[href], h2–h4, blockquote, img[src,alt]) — pakai `mews/purifier` atau `symfony/html-sanitizer`. Jangan pernah render HTML hasil scraping tanpa sanitasi.
 - Jika `excerpt_only = true` (default): simpan `body = null`, potong `excerpt` ke `max_excerpt_chars` di batas kata. Halaman detail menampilkan ringkasan + tombol **"Baca selengkapnya di situs RS"** ke `source_url` (`rel="noopener"`, `target="_blank"`).
@@ -224,7 +224,7 @@ Ketua Wilayah terpilih lewat Musyawarah Wilayah 21 Oktober 2026 (SK Muswil No. 0
 
 **Anggota Luar Biasa**: dr. I Gede Wiryana Patra Jaya, M.Kes; dr. Agus Bintang Suryadhi; dr. Ni Made Yuniti, M.M.
 
-**Anggota Biasa — 21 RS** (urut sesuai SK; kolom `website_url` dan `director_name` dibiarkan `null` sampai diisi admin — jangan menebak URL)
+**Anggota Biasa — 21 RS** (urut sesuai SK; situs, alamat & kontak ada di `database/seeders/data/hospitals.php`; kolom yang `null` dibiarkan kosong sampai diisi admin — jangan menebak)
 
 | # | Rumah sakit | Wilayah |
 |---|---|---|
@@ -250,11 +250,15 @@ Ketua Wilayah terpilih lewat Musyawarah Wilayah 21 Oktober 2026 (SK Muswil No. 0
 | 20 | RS Mata Bali Mandara | Provinsi Bali |
 | 21 | RSJ Manah Shanti Mahottama | Provinsi Bali |
 
-Seeder: `RegionSeeder`, `HospitalSeeder`, `BoardSeeder` (periode 2026–2030 `is_current = true`), `CategorySeeder`, `AdminUserSeeder` (kredensial dari `.env`: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, jangan hardcode).
+Data RS lengkap (situs, alamat, kontak, 1 berita terbaru) ada di `database/seeders/data/hospitals.php` — dikumpulkan dari situs resmi 19 Des 2026.
+
+Logo RS: `HospitalSeeder` mengisi `logo_url`; jalankan `php artisan hospitals:fetch-logos` (app/Console/Commands/FetchHospitalLogos.php) untuk menyalin ke `storage/app/public/hospitals/logos/` dan mengisi `logo_path`. Di Blade tampilkan `logo_path` (via `Storage::url`) bila ada, lalu `logo_url`, lalu inisial RS sebagai cadangan (seperti mockup). Wajib `php artisan storage:link`.
+
+Seeder: `RegionSeeder`, `HospitalSeeder`, `HospitalArticleSeeder`, `BoardSeeder` (periode 2026–2030 `is_current = true`), `CategorySeeder`, `AdminUserSeeder` (kredensial dari `.env`: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, jangan hardcode).
 
 ## Yang belum ada (jangan dikarang)
 
-Alamat/telepon/email sekretariat, visi & misi, foto pengurus, URL situs dan nama direktur tiap RS, jadwal Rapat Pleno & pelantikan. Tampilkan placeholder `[...]` atau sembunyikan blok bila data kosong; jangan isi dengan data rekaan.
+Alamat/telepon/email sekretariat, visi & misi, foto pengurus, nama direktur 7 RS (Giri Asih, Suwiti, Tangguwisia, Sanjiwani, Pratama Kubu, Tabanan, Singasana), situs resmi RSUD Suwiti, Tangguwisia, Singasana & RS Pratama Kubu, kontak yang `null` di data RS, jadwal Rapat Pleno & pelantikan. Tampilkan placeholder `[...]` atau sembunyikan blok bila data kosong; jangan isi dengan data rekaan.
 
 ## Batasan
 

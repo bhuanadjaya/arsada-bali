@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'region_id', 'name', 'slug', 'short_name', 'type', 'director_name', 'website_url',
-    'address', 'phone', 'logo_path', 'sort_order', 'is_active',
+    'address', 'phone', 'email', 'logo_url', 'logo_path', 'notes', 'sort_order', 'is_active',
     'scrape_enabled', 'excerpt_only', 'max_excerpt_chars', 'download_covers', 'last_ingested_at',
 ])]
 class Hospital extends Model
@@ -82,11 +82,15 @@ class Hospital extends Model
         });
     }
 
-    protected function logoUrl(): Attribute
+    /**
+     * Logo to display: local copy (logo_path) first, then the URL on the RS site (logo_url).
+     * Null means the view falls back to the hospital's initials.
+     */
+    protected function logoSrc(): Attribute
     {
         return Attribute::get(fn (): ?string => $this->logo_path
             ? Storage::disk('public')->url($this->logo_path)
-            : null);
+            : ($this->logo_url ?: null));
     }
 
     /** Host of website_url without a leading "www.", lower-cased. */

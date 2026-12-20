@@ -2,34 +2,28 @@
 
 namespace Database\Seeders;
 
-use App\Enums\RegionType;
 use App\Models\Region;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class RegionSeeder extends Seeder
 {
-    /** Provinsi Bali + 9 kabupaten/kota (pemda pemilik RS anggota). */
-    public const REGIONS = [
-        ['Provinsi Bali', RegionType::Province],
-        ['Kota Denpasar', RegionType::City],
-        ['Kab. Badung', RegionType::Regency],
-        ['Kab. Bangli', RegionType::Regency],
-        ['Kab. Buleleng', RegionType::Regency],
-        ['Kab. Gianyar', RegionType::Regency],
-        ['Kab. Jembrana', RegionType::Regency],
-        ['Kab. Karangasem', RegionType::Regency],
-        ['Kab. Klungkung', RegionType::Regency],
-        ['Kab. Tabanan', RegionType::Regency],
-    ];
-
     public function run(): void
     {
-        foreach (self::REGIONS as [$name, $type]) {
-            Region::updateOrCreate(
-                ['slug' => Str::slug($name)],
-                ['name' => $name, 'type' => $type],
-            );
+        $regions = [
+            ['slug' => 'provinsi-bali', 'name' => 'Provinsi Bali', 'type' => 'province'],
+            ['slug' => 'kota-denpasar', 'name' => 'Kota Denpasar', 'type' => 'city'],
+            ['slug' => 'kabupaten-badung', 'name' => 'Kabupaten Badung', 'type' => 'regency'],
+            ['slug' => 'kabupaten-bangli', 'name' => 'Kabupaten Bangli', 'type' => 'regency'],
+            ['slug' => 'kabupaten-buleleng', 'name' => 'Kabupaten Buleleng', 'type' => 'regency'],
+            ['slug' => 'kabupaten-gianyar', 'name' => 'Kabupaten Gianyar', 'type' => 'regency'],
+            ['slug' => 'kabupaten-jembrana', 'name' => 'Kabupaten Jembrana', 'type' => 'regency'],
+            ['slug' => 'kabupaten-karangasem', 'name' => 'Kabupaten Karangasem', 'type' => 'regency'],
+            ['slug' => 'kabupaten-klungkung', 'name' => 'Kabupaten Klungkung', 'type' => 'regency'],
+            ['slug' => 'kabupaten-tabanan', 'name' => 'Kabupaten Tabanan', 'type' => 'regency'],
+        ];
+
+        foreach ($regions as $region) {
+            Region::updateOrCreate(['slug' => $region['slug']], $region);
         }
     }
 }

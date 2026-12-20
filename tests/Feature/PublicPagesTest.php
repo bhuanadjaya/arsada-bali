@@ -19,7 +19,7 @@ it('renders every public page', function (string $url) {
     'profil' => '/profil',
     'pengurus' => '/pengurus',
     'rs anggota' => '/rs-anggota',
-    'rs anggota per wilayah' => '/rs-anggota?wilayah=kab-badung',
+    'rs anggota per wilayah' => '/rs-anggota?wilayah=kabupaten-badung',
     'rs detail' => '/rs-anggota/rsud-wangaya',
     'berita' => '/berita',
     'kegiatan' => '/kegiatan',
@@ -40,9 +40,17 @@ it('lists all 21 member hospitals and filters by region', function () {
     $response = $this->get('/rs-anggota')->assertSee('RSJ Manah Shanti Mahottama');
     expect(substr_count($response->getContent(), 'Profil &amp; berita RS'))->toBe(21);
 
-    $this->get('/rs-anggota?wilayah=kab-badung')
+    $this->get('/rs-anggota?wilayah=kabupaten-badung')
         ->assertSee('RSUD Mangusada')
         ->assertDontSee('RSUD Wangaya');
+});
+
+it('shows the vision and mission on the profile page', function () {
+    $this->get('/profil')
+        ->assertSee('Terwujudnya wadah berorganisasi Rumah Sakit Daerah se-Indonesia yang andal.')
+        ->assertSee('Membangun kapasitas Rumah Sakit Daerah.')
+        ->assertSee('Mendorong advokasi pemerintah daerah agar memperhatikan Rumah Sakit')
+        ->assertDontSee('[Visi organisasi');
 });
 
 it('shows placeholders instead of invented contact data', function () {

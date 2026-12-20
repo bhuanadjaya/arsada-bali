@@ -17,10 +17,13 @@ return new class extends Migration
             $table->string('type', 20); // RSUD|RSU|RSJ|RS Mata|RS Pratama
             $table->string('director_name')->nullable();
             $table->string('website_url')->nullable();
-            // Alamat & telepon belum tersedia untuk seluruh RS; jangan diisi data rekaan.
+            // Kontak diisi dari situs resmi RS; null bila tidak tercantum (jangan diisi data rekaan).
             $table->string('address')->nullable();
-            $table->string('phone', 50)->nullable();
-            $table->string('logo_path')->nullable();
+            $table->string('phone', 100)->nullable();
+            $table->string('email')->nullable();
+            $table->string('logo_url', 2048)->nullable(); // URL logo di situs RS
+            $table->string('logo_path')->nullable(); // salinan lokal di disk public (hospitals:fetch-logos)
+            $table->text('notes')->nullable(); // catatan internal admin, tidak tampil publik
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->boolean('is_active')->default(true);
 

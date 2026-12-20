@@ -1,8 +1,8 @@
 @props(['hospital'])
 <article class="p-6 rounded-2xl bg-white border border-black/5 flex flex-col">
     <div class="flex items-start gap-4">
-        @if ($hospital->logo_url)
-            <img src="{{ $hospital->logo_url }}" alt="Logo {{ $hospital->name }}" class="h-14 w-14 shrink-0 rounded-xl object-contain bg-white border border-black/5">
+        @if ($hospital->logo_src)
+            <img src="{{ $hospital->logo_src }}" alt="Logo {{ $hospital->name }}" class="h-14 w-14 shrink-0 rounded-xl object-contain bg-white border border-black/5">
         @else
             <div class="h-14 w-14 shrink-0 rounded-xl bg-hijau-50 text-hijau-800 font-bold flex items-center justify-center" aria-hidden="true">{{ $hospital->initials }}</div>
         @endif

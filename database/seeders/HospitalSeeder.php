@@ -2,68 +2,39 @@
 
 namespace Database\Seeders;
 
-use App\Enums\HospitalType;
 use App\Models\Hospital;
 use App\Models\Region;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
-/**
- * 21 RS anggota biasa, urut sesuai SK PP ARSADA No. 47/ARSADA/Peng.Org/XI/2026.
- * website_url & director_name sengaja null sampai diisi admin (jangan menebak).
- */
 class HospitalSeeder extends Seeder
 {
-    public const HOSPITALS = [
-        ['RSUD Bali Mandara', 'Provinsi Bali'],
-        ['RSU Dharma Yadnya', 'Provinsi Bali'],
-        ['RSUD Wangaya', 'Kota Denpasar'],
-        ['RSUD Mangusada', 'Kab. Badung'],
-        ['RSUD Giri Asih', 'Kab. Badung'],
-        ['RSUD Suwiti', 'Kab. Badung'],
-        ['RSUD Bangli', 'Kab. Bangli'],
-        ['RSUD Kabupaten Buleleng', 'Kab. Buleleng'],
-        ['RSUD Giri Emas', 'Kab. Buleleng'],
-        ['RSUD Tangguwisia', 'Kab. Buleleng'],
-        ['RSUD Sanjiwani', 'Kab. Gianyar'],
-        ['RSUD Payangan', 'Kab. Gianyar'],
-        ['RSU Negara', 'Kab. Jembrana'],
-        ['RSUD Karangasem', 'Kab. Karangasem'],
-        ['RS Pratama Kubu', 'Kab. Karangasem'],
-        ['RSUD Klungkung', 'Kab. Klungkung'],
-        ['RSUD Gema Santi Nusa Penida', 'Kab. Klungkung'],
-        ['RSUD Tabanan', 'Kab. Tabanan'],
-        ['RSUD Singasana', 'Kab. Tabanan'],
-        ['RS Mata Bali Mandara', 'Provinsi Bali'],
-        ['RSJ Manah Shanti Mahottama', 'Provinsi Bali'],
-    ];
-
     public function run(): void
     {
-        $regions = Region::pluck('id', 'name');
+        $regions = Region::pluck('id', 'slug');
+        $hospitals = require __DIR__.'/data/hospitals.php';
 
-        foreach (self::HOSPITALS as $index => [$name, $region]) {
+        foreach ($hospitals as $row) {
             Hospital::updateOrCreate(
-                ['slug' => Str::slug($name)],
+                ['slug' => $row['slug']],
                 [
-                    'region_id' => $regions[$region],
-                    'name' => $name,
-                    'type' => self::typeFromName($name),
-                    'sort_order' => $index + 1,
+                    'region_id' => $regions[$row['region']] ?? throw new \RuntimeException("Region {$row['region']} belum di-seed."),
+                    'name' => $row['name'],
+                    'type' => $row['type'],
+                    'website_url' => $row['website_url'],
+                    'address' => $row['address'],
+                    'phone' => $row['phone'],
+                    'email' => $row['email'],
+                    'director_name' => $row['director_name'],
+                    // URL logo asli di situs RS. Jalankan `php artisan hospitals:fetch-logos`
+                    // untuk menyalinnya ke storage (mengisi logo_path).
+                    'logo_url' => $row['logo_source_url'],
+                    'sort_order' => $row['sort_order'],
                     'is_active' => true,
+                    'scrape_enabled' => $row['scrape_enabled'],
+                    'excerpt_only' => true,
+                    'notes' => $row['notes'],
                 ],
             );
         }
-    }
-
-    public static function typeFromName(string $name): HospitalType
-    {
-        return match (true) {
-            str_starts_with($name, 'RSUD ') => HospitalType::Rsud,
-            str_starts_with($name, 'RSU ') => HospitalType::Rsu,
-            str_starts_with($name, 'RSJ ') => HospitalType::Rsj,
-            str_starts_with($name, 'RS Mata ') => HospitalType::RsMata,
-            default => HospitalType::RsPratama,
-        };
     }
 }

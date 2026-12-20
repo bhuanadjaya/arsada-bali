@@ -80,7 +80,7 @@ it('creates an ARSADA article with sanitized rich text', function () {
         'status' => 'published',
     ])->assertRedirect();
 
-    $article = Article::sole();
+    $article = Article::where('title', 'Rapat Pleno Pertama')->sole();
     expect($article->slug)->toBe('rapat-pleno-pertama')
         ->and($article->body)->toContain('<strong>penting</strong>')->not->toContain('script')
         ->and($article->author_id)->toBe($user->id)

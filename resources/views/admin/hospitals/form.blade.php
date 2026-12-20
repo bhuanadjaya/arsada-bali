@@ -23,14 +23,18 @@
             <x-admin.input name="website_url" label="URL situs resmi" type="url" :value="$hospital->website_url" placeholder="https://…" hint="Host URL ini dipakai untuk memverifikasi berita dari scraper." />
             <x-admin.input name="address" label="Alamat" :value="$hospital->address" class="sm:col-span-2" />
             <x-admin.input name="phone" label="Telepon" :value="$hospital->phone" />
+            <x-admin.input name="email" label="Email" type="email" :value="$hospital->email" />
             <x-admin.input name="sort_order" label="Urutan" type="number" min="0" :value="$hospital->sort_order" required />
             <div class="sm:col-span-2">
-                @if ($hospital->logo_url)
-                    <img src="{{ $hospital->logo_url }}" alt="Logo saat ini" class="h-16 w-auto mb-2">
+                @if ($hospital->logo_src)
+                    <img src="{{ $hospital->logo_src }}" alt="Logo saat ini" class="h-16 w-auto mb-2">
+                    <p class="text-xs text-tinta/60 mb-2">{{ $hospital->logo_path ? 'Salinan lokal' : 'Dimuat dari situs RS' }}</p>
                     <x-admin.checkbox name="remove_logo" label="Hapus logo" />
                 @endif
-                <x-admin.input name="logo" label="Logo" type="file" accept="image/*" hint="PNG/JPG/WebP/SVG, maks. 2 MB." />
+                <x-admin.input name="logo" label="Unggah logo" type="file" accept="image/*" hint="PNG/JPG/WebP/SVG, maks. 2 MB. Mengisi salinan lokal (diutamakan)." />
+                <x-admin.input name="logo_url" label="URL logo di situs RS" type="url" :value="$hospital->logo_url" placeholder="https://…" hint="Dipakai bila belum ada salinan lokal. Jalankan php artisan hospitals:fetch-logos untuk menyalinnya." class="mt-4" />
             </div>
+            <x-admin.input name="notes" label="Catatan internal" type="textarea" rows="3" :value="$hospital->notes" hint="Hanya terlihat di panel admin, mis. sumber data atau data yang belum lengkap." class="sm:col-span-2" />
             <x-admin.checkbox name="is_active" label="Tampilkan di situs" :checked="$hospital->is_active" class="sm:col-span-2" />
         </div>
 

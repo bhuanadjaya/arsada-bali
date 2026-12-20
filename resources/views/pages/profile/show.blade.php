@@ -12,10 +12,21 @@
             <p>Ketua terpilih ditetapkan melalui Musyawarah Wilayah ARSADA Provinsi Bali pada 21 Oktober 2026. Susunan pengurus periode {{ $period?->name ?? '2026–2030' }} ditetapkan dengan Keputusan Pengurus Pusat ARSADA Nomor {{ $period?->decree_number ?? '47/ARSADA/Peng.Org/XI/2026' }} tanggal {{ $period?->decree_date ? format_date($period->decree_date, 'j F Y') : '17 November 2026' }}. Tugas dan wewenang pengurus ditetapkan pada Rapat Pleno Pertama.</p>
 
             <h2 class="font-display text-2xl text-tinta pt-4">Visi</h2>
-            <x-placeholder>[Visi organisasi — ditetapkan dalam Rapat Pleno Pertama.]</x-placeholder>
+            <blockquote class="p-5 rounded-xl bg-white border-l-4 border-hijau-600 font-display text-xl text-tinta leading-snug">
+                Terwujudnya wadah berorganisasi Rumah Sakit Daerah se-Indonesia yang andal.
+            </blockquote>
 
             <h2 class="font-display text-2xl text-tinta pt-4">Misi</h2>
-            <x-placeholder>[Misi organisasi — ditetapkan dalam Rapat Pleno Pertama.]</x-placeholder>
+            <ol class="space-y-3 text-base">
+                @foreach ([
+                    'Membangun kapasitas Rumah Sakit Daerah.',
+                    'Mendorong advokasi pemerintah daerah agar memperhatikan Rumah Sakit',
+                    'Mendorong advokasi pemerintah pusat agar kebijakan pemerintah pusat dilakukan sesuai dengan kebutuhan demi kemajuan Rumah Sakit Daerah.',
+                    'Menyediakan dukungan sistem informasi yang berbasis digital yang terintegrasi dengan sistem informasi Rumah Sakit Daerah.'
+                ] as $mission)
+                    <li class="flex gap-3 p-4 rounded-xl bg-white border border-black/5"><span class="font-extrabold text-merah-600">{{ $loop->iteration }}</span><span>{{ $mission }}</span></li>
+                @endforeach
+            </ol>
 
             @if ($divisions->isNotEmpty())
                 <h2 class="font-display text-2xl text-tinta pt-4">Bidang kerja</h2>

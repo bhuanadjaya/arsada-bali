@@ -61,6 +61,7 @@ return [
         'director_name' => 'nama direktur',
         'address' => 'alamat',
         'phone' => 'telepon',
+        'logo_url' => 'URL logo',
         'sort_order' => 'urutan',
         'max_excerpt_chars' => 'panjang ringkasan maksimal',
         'description' => 'deskripsi',

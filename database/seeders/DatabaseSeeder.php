@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             EventSeeder::class,
             RegulationSeeder::class,
             AdminUserSeeder::class,
+            HospitalArticleSeeder::class,
         ]);
     }
 }

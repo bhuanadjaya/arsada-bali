@@ -80,7 +80,7 @@
                         <div class="shrink-0 w-32 h-40 rounded-2xl bg-hijau-50 thumb flex items-center justify-center text-xs text-hijau-800 text-center px-2">Foto Ketua</div>
                     @endif
                     <div>
-                        <blockquote class="font-display text-2xl leading-snug">“{{ config('arsada.organization.chair_greeting') ?? '[Kutipan sambutan Ketua Pengurus Wilayah — diisi oleh sekretariat.]' }}”</blockquote>
+                        <blockquote class="font-display text-2xl leading-snug">“{{ config('arsada.organization.chair_greeting') ?? 'Sambutan Ketua Pengurus Wilayahg' }}”</blockquote>
                         @if ($chair)
                             <p class="mt-4 font-bold">{{ $chair->name }}</p>
                             <p class="text-sm text-tinta/60">Ketua ARSADA Wilayah Provinsi Bali {{ $period?->name }}</p>
@@ -123,7 +123,11 @@
         <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($hospitals as $hospital)
                 <a href="{{ route('hospitals.show', $hospital) }}" class="flex items-center gap-3 p-4 rounded-xl bg-white border border-black/5 hover:border-hijau-600">
-                    <span class="h-11 w-11 shrink-0 rounded-full bg-hijau-50 text-hijau-800 font-bold text-sm flex items-center justify-center" aria-hidden="true">{{ $hospital->initials }}</span>
+                    @if ($hospital->logo_src)
+                        <img src="{{ $hospital->logo_src }}" alt="" class="h-11 w-11 shrink-0 rounded-full object-contain bg-white" loading="lazy">
+                    @else
+                        <span class="h-11 w-11 shrink-0 rounded-full bg-hijau-50 text-hijau-800 font-bold text-sm flex items-center justify-center" aria-hidden="true">{{ $hospital->initials }}</span>
+                    @endif
                     <span class="min-w-0"><span class="block font-semibold truncate">{{ $hospital->name }}</span><span class="block text-xs text-tinta/60">{{ $hospital->region->name }}</span></span>
                 </a>
             @endforeach

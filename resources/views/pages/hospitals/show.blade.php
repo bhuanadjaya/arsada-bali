@@ -2,8 +2,8 @@
 
 @section('title', $hospital->name)
 @section('description', $hospital->name.' — rumah sakit daerah '.$hospital->region->name.', anggota ARSADA Wilayah Provinsi Bali.')
-@if ($hospital->logo_url)
-    @section('og_image', $hospital->logo_url)
+@if ($hospital->logo_src)
+    @section('og_image', $hospital->logo_src)
 @endif
 
 @section('content')
@@ -14,8 +14,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 flex flex-wrap gap-10">
         <aside class="space-y-4" style="flex: 1 1 280px">
             <div class="p-6 rounded-2xl bg-white border border-black/5">
-                @if ($hospital->logo_url)
-                    <img src="{{ $hospital->logo_url }}" alt="Logo {{ $hospital->name }}" class="h-20 w-auto object-contain">
+                @if ($hospital->logo_src)
+                    <img src="{{ $hospital->logo_src }}" alt="Logo {{ $hospital->name }}" class="h-20 w-auto object-contain">
                 @else
                     <div class="h-16 w-16 rounded-xl bg-hijau-50 text-hijau-800 text-xl font-bold flex items-center justify-center" aria-hidden="true">{{ $hospital->initials }}</div>
                 @endif
@@ -24,6 +24,7 @@
                     <div><dt class="text-tinta/60">Wilayah</dt><dd class="font-semibold">{{ $hospital->region->name }}</dd></div>
                     <div><dt class="text-tinta/60">Alamat</dt><dd class="font-semibold">{{ $hospital->address ?? '[Alamat]' }}</dd></div>
                     <div><dt class="text-tinta/60">Telepon</dt><dd class="font-semibold">{{ $hospital->phone ?? '[Telepon]' }}</dd></div>
+                    <div><dt class="text-tinta/60">Email</dt><dd class="font-semibold break-all">@if ($hospital->email)<a href="mailto:{{ $hospital->email }}" class="underline underline-offset-2 hover:text-hijau-700">{{ $hospital->email }}</a>@else [Email] @endif</dd></div>
                     <div><dt class="text-tinta/60">Situs resmi</dt><dd class="font-semibold break-all">{{ $hospital->websiteHost() ?? '[URL situs resmi]' }}</dd></div>
                 </dl>
                 @if ($hospital->website_url)
